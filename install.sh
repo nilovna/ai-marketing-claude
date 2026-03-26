@@ -15,7 +15,7 @@ NC='\033[0m'
 echo ""
 echo -e "${CYAN}╔══════════════════════════════════════════════╗${NC}"
 echo -e "${CYAN}║   AI Marketing Suite — Claude Code Skills    ║${NC}"
-echo -e "${CYAN}║   15 Skills · 5 Agents · 4 Scripts · PDF     ║${NC}"
+echo -e "${CYAN}║  20 Skills · 10 Agents · 5 Scripts · PDF     ║${NC}"
 echo -e "${CYAN}╚══════════════════════════════════════════════╝${NC}"
 echo ""
 
@@ -87,6 +87,11 @@ SKILLS=(
     "market-report-pdf"
     "market-seo"
     "market-brand"
+    "market-gym-blog"
+    "market-gym-seo"
+    "market-gym-local"
+    "market-gym-content-plan"
+    "market-gym-ctr"
 )
 
 SKILL_COUNT=0
@@ -109,6 +114,11 @@ AGENTS=(
     "market-competitive"
     "market-technical"
     "market-strategy"
+    "gym-seo-researcher"
+    "gym-content-writer"
+    "gym-local-seo"
+    "gym-ctr-optimizer"
+    "gym-link-builder"
 )
 
 AGENT_COUNT=0
@@ -132,6 +142,7 @@ SCRIPT_FILES=(
     "competitor_scanner.py"
     "social_calendar.py"
     "generate_pdf_report.py"
+    "gym_keyword_research.py"
 )
 
 SCRIPT_COUNT=0
@@ -217,6 +228,13 @@ echo "  /market report <url>       Marketing report (Markdown)"
 echo "  /market report-pdf <url>   Marketing report (PDF)"
 echo "  /market seo <url>          SEO content audit"
 echo "  /market brand <url>        Brand voice analysis"
+echo ""
+echo -e "  ${CYAN}Gym SEO Commands (MisFit Montreal):${NC}"
+echo "  /market gym-blog <keyword> Write SEO blog post"
+echo "  /market gym-seo <url>      Full gym SEO audit"
+echo "  /market gym-local <url>    Local SEO strategy"
+echo "  /market gym-content-plan   90-day content calendar"
+echo "  /market gym-ctr <url>      CTR optimization"
 echo ""
 echo -e "  ${YELLOW}Start a new Claude Code session to use the skills.${NC}"
 echo ""

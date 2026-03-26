@@ -21,6 +21,11 @@ You are a comprehensive AI marketing analysis and content generation system for 
 | `/market report-pdf <url>` | Generate marketing report (PDF) | MARKETING-REPORT.pdf |
 | `/market seo <url>` | SEO content audit | SEO-AUDIT.md |
 | `/market brand <url>` | Brand voice analysis and guidelines | BRAND-VOICE.md |
+| `/market gym-blog <keyword>` | Write SEO blog post for MisFit Montreal | GYM-BLOG-POST-[slug].md |
+| `/market gym-seo <url>` | Full gym SEO audit (4 parallel agents) | GYM-SEO-AUDIT.md |
+| `/market gym-local <url>` | Local SEO audit for MisFit Montreal | GYM-LOCAL-SEO.md |
+| `/market gym-content-plan` | 90-day content strategy & calendar | GYM-CONTENT-PLAN.md |
+| `/market gym-ctr <url>` | CTR optimization for gym pages | GYM-CTR-OPTIMIZATION.md |
 
 ## Routing Logic
 
@@ -53,6 +58,24 @@ Fast 60-second assessment. Do NOT launch subagents. Instead:
 2. Evaluate: headline clarity, CTA strength, value proposition, trust signals, mobile readiness
 3. Output a quick scorecard with top 3 wins and top 3 fixes
 4. Keep output under 30 lines
+
+### Gym Commands (`/market gym-*`)
+These are specialized commands for MisFit Montreal gym SEO and content marketing:
+
+- **`/market gym-blog <keyword>`** → Route to `skills/market-gym-blog/SKILL.md`
+  Launches 4 agents (gym-seo-researcher, gym-content-writer, gym-link-builder, gym-ctr-optimizer) to produce a complete, publish-ready blog post.
+
+- **`/market gym-seo <url>`** → Route to `skills/market-gym-seo/SKILL.md`
+  Launches 4 parallel agents (gym-seo-researcher, gym-ctr-optimizer, gym-local-seo, gym-link-builder) for comprehensive gym SEO audit.
+
+- **`/market gym-local <url>`** → Route to `skills/market-gym-local/SKILL.md`
+  Launches gym-local-seo agent for local SEO audit, GBP optimization, citation strategy, and review plan.
+
+- **`/market gym-content-plan`** → Route to `skills/market-gym-content-plan/SKILL.md`
+  Launches gym-seo-researcher and gym-link-builder agents to create a 90-day blog calendar with hub-and-spoke architecture.
+
+- **`/market gym-ctr <url>`** → Route to `skills/market-gym-ctr/SKILL.md`
+  Launches gym-ctr-optimizer agent to fix title tags, meta descriptions, and schema markup for better click-through rates.
 
 ### Individual Commands
 For all other commands (`/market copy`, `/market emails`, etc.), route to the corresponding sub-skill in `skills/market-<command>/SKILL.md`.
